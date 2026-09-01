@@ -49,13 +49,16 @@ You don't need the export feeds to send a *single* channel to another player.
 On any programme panel (Tonight card, guide cell, search result) press
 **Play**:
 
-- **Desktop** downloads a one-channel `.m3u` that your OS opens in its default
-  media player (VLC, mpv, …). If nothing is registered for `.m3u`, use **Copy
-  stream URL** and paste it into the player's "open network stream" box.
+- **Desktop** opens a `tvdinner:` link, which
+  [tvdinner](https://github.com/issinoho/tvdinner) 1.35+ handles directly (run
+  `tvdinner default-handler` once): the browser hands it over after one
+  remembered prompt — nothing saved, no application picker. For any other
+  player, use **Download .m3u** and open the file, or **Copy stream URL** and
+  paste it into the player's "open network stream" box.
 - **Android** raises the app chooser (MX Player, VLC, …); tick "always" to skip
   it next time. Firefox for Android falls back to the `.m3u` download.
 
-The downloaded `.m3u` also carries a `url-tvg="…"` link on its `#EXTM3U`
+That one-channel `.m3u` also carries a `url-tvg="…"` link on its `#EXTM3U`
 header, pointing at a single-channel XMLTV feed (behind the same ticket). A
 player that reads it — [tvdinner](https://github.com/issinoho/tvdinner),
 TiviMate, … — shows that channel's programme guide with no separate EPG
