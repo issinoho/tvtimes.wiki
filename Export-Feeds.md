@@ -55,6 +55,15 @@ On any programme panel (Tonight card, guide cell, search result) press
 - **Android** raises the app chooser (MX Player, VLC, …); tick "always" to skip
   it next time. Firefox for Android falls back to the `.m3u` download.
 
+The downloaded `.m3u` also carries a `url-tvg="…"` link on its `#EXTM3U`
+header, pointing at a single-channel XMLTV feed (behind the same ticket). A
+player that reads it — [tvdinner](https://github.com/issinoho/tvdinner),
+TiviMate, … — shows that channel's programme guide with no separate EPG
+setup; one that doesn't just ignores the attribute. Programme times are
+zone-corrected per channel, same as the full export. *(New in v0.1.45; the
+Android hand-off passes the stream URL straight to the player, so it has no
+`.m3u` to carry the guide.)*
+
 The link carries a signed **ticket** scoped to that one channel — not the
 tenant-wide export token — and **expires after 24 hours**, long enough to open
 a `.m3u` you saved earlier but not a standing secret. **Stalker portal**
