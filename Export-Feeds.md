@@ -42,3 +42,21 @@ https://tv.example.com/api/exports/epg.xml?token=…
 
 Anyone with a link can read your line-up and stream through it — **treat the
 URLs as passwords.** Rotating invalidates the previous token immediately.
+
+## Play one channel externally
+
+You don't need the export feeds to send a *single* channel to another player.
+On any programme panel (Tonight card, guide cell, search result) press
+**Play**:
+
+- **Desktop** downloads a one-channel `.m3u` that your OS opens in its default
+  media player (VLC, mpv, …). If nothing is registered for `.m3u`, use **Copy
+  stream URL** and paste it into the player's "open network stream" box.
+- **Android** raises the app chooser (MX Player, VLC, …); tick "always" to skip
+  it next time. Firefox for Android falls back to the `.m3u` download.
+
+The link carries a signed **ticket** scoped to that one channel — not the
+tenant-wide export token — and **expires after 24 hours**, long enough to open
+a `.m3u` you saved earlier but not a standing secret. **Stalker portal**
+channels can't produce a static URL, so Play is unavailable for them (same
+limitation as the export feed).

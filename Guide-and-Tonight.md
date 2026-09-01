@@ -11,7 +11,9 @@ You land on **`/`** — the Tonight dashboard:
   (needs [[Enrichment (TMDB)]] connected; hidden otherwise).
 
 Every card opens the **programme panel**, where you can set a reminder or watch
-the title — see [[Search Watchlist and Reminders]].
+the title (see [[Search Watchlist and Reminders]]), or press **Play** to open
+that channel in your device's default media player (see
+[[Export Feeds|Export-Feeds#play-one-channel-externally]]).
 
 ## The Guide
 
