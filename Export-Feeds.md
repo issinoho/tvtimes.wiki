@@ -24,6 +24,20 @@ https://tv.example.com/api/exports/epg.xml?token=…
   **XMLTV** guide source with the EPG URL.
 - **Plex** → *Live TV & DVR* → "I have an XMLTV guide".
 - **TiviMate** → add playlist (*Xtream/M3U*) → external EPG.
+- **[tvdinner](https://github.com/issinoho/tvdinner) 1.36+** → the panel shows a
+  third row, **Open in tvdinner**, carrying one URL that stands in for both
+  feeds:
+
+  ```
+  tvtimess://tv.example.com?token=…      (tvtimes:// if you serve over http)
+  ```
+
+  Click it — once tvdinner has run `tvdinner default-handler`, the browser
+  hands it straight over — or copy it and run `tvdinner 'tvtimess://…'`.
+  tvdinner expands it back into the same playlist + guide pair, so its program
+  guide, favorites, recording and scheduling all work against your merged
+  line-up. A sub-path deployment keeps its base path
+  (`tvtimess://example.com/tv?token=…`).
 
 ## How it works
 
