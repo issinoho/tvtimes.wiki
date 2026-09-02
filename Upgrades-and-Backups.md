@@ -18,10 +18,16 @@ than reloading under you.
 ### Pin a version
 
 ```sh
-TVTIMES_IMAGE=issinoho1969/tvtimes:v0.1.28
+TVTIMES_IMAGE=issinoho1969/tvtimes:0.1.53
 ```
 
-in `.env` to upgrade deliberately instead of tracking `:latest`. Releases and
+in `.env` to upgrade deliberately instead of tracking `:latest`.
+
+> **No leading `v`.** The git tag is `v0.1.53`; the *image* tag it publishes is
+> `0.1.53`. `issinoho1969/tvtimes:v0.1.53` doesn't exist and a pull fails with
+> "manifest unknown".
+
+A `major.minor` tag (`0.1`) tracks the newest patch on that line. Releases and
 their notes: <https://github.com/issinoho/tvtimes/releases>.
 
 ## What to back up
