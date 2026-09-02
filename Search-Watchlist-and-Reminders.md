@@ -22,15 +22,17 @@ watchlist is per user, so a shared household account can have one each.
 ## Reminders
 
 A background job runs every 5 minutes. For each watchlist item whose airing is
-about to start, it emails you **~15 minutes before**, to your **verified**
-account address, then records that it sent — so a title watch never
-double-emails the same broadcast. Unverified accounts are skipped.
+about to start, it notifies you **~15 minutes before**, then records that it
+sent — so a title watch never double-fires for the same broadcast.
 
-Delivery uses the same mailer as verification links, which is **fail-open**: if
-your provider errors, the message body (with all the details) is written to the
-worker log and the job moves on. With `TVTIMES_EMAIL_PROVIDER=console` the
-reminder is *only* logged — set a real provider ([[Email]]) if you want
-reminders to actually arrive.
+- **Email** goes to your **verified** account address; unverified accounts are
+  skipped. It's **fail-open** (a provider error is logged with the full body and
+  the job moves on) and with `TVTIMES_EMAIL_PROVIDER=console` it's *only* logged
+  — set a real provider ([[Email]]) if you want it delivered.
+- **Push** goes to any [[notification target|Notifications]] with **Reminders**
+  enabled, once per airing regardless of how many people on the account watch
+  it.
 
-> Delivery is email only today. The design is channel-agnostic, so web push is a
-> possible future addition.
+Adding or removing a watchlist entry can *also* send a push if you turn on the
+matching [[activity notification|Notifications]] — those are push-only and off
+by default.

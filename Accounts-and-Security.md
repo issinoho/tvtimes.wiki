@@ -30,6 +30,18 @@ codes.
 - **Settings → Sessions** lists your devices (one row per sign-in) and lets you
   revoke any of them, or all others at once.
 
+## Hardening
+
+- The app sends its own security response headers — CSP,
+  `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, and HSTS on an
+  `https://` origin in `env=prod` (see [[Reverse Proxy and HTTPS]]).
+- User-supplied source/EPG URLs go through an SSRF guard that resolves the host,
+  rejects private / loopback / link-local / CGNAT addresses, and pins the
+  connection to the validated IP (no DNS-rebinding). Widen it deliberately with
+  `TVTIMES_FETCH_ALLOWLIST` ([[Configuration]]).
+- XMLTV is parsed with entity expansion disabled (no billion-laughs / XXE), and
+  a gzip feed's decompressed size is capped.
+
 ## Multi-tenant model
 
 One account is one tenant today, but `tenant` is modelled separately, so

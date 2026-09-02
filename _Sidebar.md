@@ -15,6 +15,7 @@
 - [[Enrichment (TMDB)]]
 - [[Accounts and Security]]
 - [[Email]]
+- [[Notifications]]
 
 **Operating it**
 - [[Troubleshooting]]

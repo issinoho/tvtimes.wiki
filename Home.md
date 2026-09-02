@@ -18,11 +18,12 @@ grid with channel logos, genres, release years and a cinematic TMDB panel.
 ## Using it
 
 - **[[Guide and Tonight]]** — the landing dashboard and the full grid
-- **[[Search Watchlist and Reminders]]** — find a film, get an email before it airs
+- **[[Search Watchlist and Reminders]]** — find a film, get a heads-up before it airs
 - **[[Export Feeds]]** — hand your whole line-up to Jellyfin / Plex / TiviMate
 - **[[Enrichment (TMDB)]]** — backdrops, cast, ratings for films
 - **[[Accounts and Security]]** — passkeys, 2FA, sessions
 - **[[Email]]** — verification links and reminder delivery
+- **[[Notifications]]** — push targets (Gotify / ntfy / …) and activity alerts
 
 ## Operating it
 

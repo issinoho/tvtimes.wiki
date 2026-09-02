@@ -31,6 +31,14 @@ the two secrets for you and reuses them forever:
 > drop. Let the entrypoint manage them (persist `/data`), or set real values and
 > keep them.
 
+## Behind a reverse proxy
+
+- `TVTIMES_TRUSTED_PROXIES` — comma-separated proxy IPs / CIDRs whose
+  `X-Forwarded-For` the app will trust for the client IP (rate limiter, audit
+  log). **Empty by default**, meaning every request is treated as direct — set
+  it whenever a proxy is in front. A same-host proxy is `127.0.0.1`; the compose
+  network is `172.16.0.0/12`. See [[Reverse Proxy and HTTPS]].
+
 ## Behind multiple API replicas
 
 - `TVTIMES_RATELIMIT_STORAGE_URI=redis://…` — share Redis so rate limits hold
@@ -51,6 +59,9 @@ TVTIMES_FETCH_ALLOWLIST=192.168.0.218        # host, or a CIDR: 192.168.0.0/24
 
 then `docker compose up -d --force-recreate`. Native **HDHomeRun** sources are
 exempt — they *require* a private LAN address.
+
+`TVTIMES_FETCH_MAX_BYTES` (default 256 MiB) caps both a download and a gzip
+feed's *decompressed* size, so a compression bomb can't exhaust memory.
 
 ## Health endpoints
 
