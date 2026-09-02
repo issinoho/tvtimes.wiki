@@ -36,3 +36,11 @@ sent — so a title watch never double-fires for the same broadcast.
 Adding or removing a watchlist entry can *also* send a push if you turn on the
 matching [[activity notification|Notifications]] — those are push-only and off
 by default.
+
+## Recording it instead
+
+If you run [tvdinner](https://github.com/issinoho/tvdinner) on a box at home,
+`--record-watchlist` on a `tvtimes://` source turns this watchlist into
+scheduled recordings — press **Remind me** here and it records there. It reads
+the `/api/exports/watchlist.json` feed that comes with your
+[[export token|Export Feeds]]; see [[Export Feeds]] for the details.

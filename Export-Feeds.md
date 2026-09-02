@@ -39,6 +39,31 @@ https://tv.example.com/api/exports/epg.xml?token=…
   line-up. A sub-path deployment keeps its base path
   (`tvtimess://example.com/tv?token=…`).
 
+## Recording your watchlist
+
+The same token serves a third feed, `/api/exports/watchlist.json`: every
+upcoming airing **anyone on the account** has watchlisted, with corrected times
+and the same `/stream/<id>` URLs the M3U carries. It exists so a recorder can
+act on your watchlist without understanding tvtimes.
+
+[tvdinner](https://github.com/issinoho/tvdinner) 1.37+ consumes it directly:
+
+```sh
+tvdinner 'tvtimess://tv.example.com?token=…' --record-watchlist
+```
+
+It polls every 15 minutes and schedules a recording for each entry — so
+pressing **Remind me** (or **Watch this title**) here, on your phone, makes the
+box at home record it.
+
+- The watchlist is **per user**; the export token is **per account**. The feed
+  is the union across the household, de-duplicated per broadcast, so two people
+  flagging the same film yields one recording.
+- Un-watchlisting something removes its pending recording on the next poll.
+  Recordings scheduled by hand in tvdinner are never touched.
+- Only airings inside the export's guide window appear, and only on channels
+  belonging to an enabled source.
+
 ## How it works
 
 - Channels are keyed by their **tvtimes id** in both files, so an East/West pair
