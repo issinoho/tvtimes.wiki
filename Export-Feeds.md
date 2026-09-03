@@ -64,6 +64,31 @@ box at home record it.
 - Only airings inside the export's guide window appear, and only on channels
   belonging to an enabled source.
 
+## Seeing what you've watched
+
+`POST /api/exports/watch-events`, behind the same token, accepts what a player
+actually watched — and it's the **only write that token permits**. The guide
+grid then dims and ticks those programmes.
+
+[tvdinner](https://github.com/issinoho/tvdinner) 1.38+ reports it:
+
+```sh
+tvdinner 'tvtimess://tv.example.com?token=…' --report-watch-state --device-name 'living room'
+```
+
+- A player sends plain start/stop **intervals**, not programme ids. tvtimes
+  derives which programmes those cover by overlapping them against the guide, so
+  re-ingesting the EPG — which recreates every programme row — or correcting a
+  channel's clock offset updates the answer with nothing re-reported and nothing
+  left dangling.
+- Watched means **half the programme, or 30 minutes**, whichever is less
+  demanding. Intervals over six hours are ignored as a player left running at a
+  dead screen.
+- The write is deliberately narrow: it appends intervals for channels already on
+  your account and nothing else. A leaked token can at worst pollute your own
+  watched badges — it already exposes the whole line-up and streams through it.
+  Leave `--report-watch-state` off and nothing is ever written.
+
 ## How it works
 
 - Channels are keyed by their **tvtimes id** in both files, so an East/West pair
