@@ -13,6 +13,11 @@ offset, so the downstream guide needs no further fixing.
    any time for fresh links (the old ones stop working), or **Disable** to close
    the feeds entirely.
 
+These routes have a published OpenAPI reference: **[tvtimes Export API](https://issinoho.github.io/tvtimes/api/)**
+(the raw document is at [`openapi.json`](https://issinoho.github.io/tvtimes/api/openapi.json), for a client
+generator). It's the only documented part of the API -- everything else is the
+web app's own interface and may change in any release.
+
 Once the feeds have been used, the same panel shows **when they were last
 fetched** and lists any players reporting watch state back. That's the only
 place a feed consumer is visible — an export token never appears on the

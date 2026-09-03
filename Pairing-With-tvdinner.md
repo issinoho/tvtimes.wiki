@@ -158,6 +158,11 @@ Two caveats worth knowing:
   ages out of the 90-day retention window. It's "who has been watching",
   not a registry of paired devices.
 
+## Building your own
+
+Nothing here is tvdinner-specific. The feeds are ordinary HTTP behind the export
+token, and the routes are documented as OpenAPI: **[tvtimes Export API](https://issinoho.github.io/tvtimes/api/)**.
+
 ## Security summary
 
 | | Reach | Lifetime |
