@@ -24,6 +24,8 @@ grid with channel logos, genres, release years and a cinematic TMDB panel.
 - **[[Accounts and Security]]** — passkeys, 2FA, sessions
 - **[[Email]]** — verification links and reminder delivery
 - **[[Notifications]]** — push targets (Gotify / ntfy / …) and activity alerts
+- **[[Pairing With tvdinner]]** — the desktop player: whole line-up, watchlist
+  recording, watched state, favourites
 
 ## Operating it
 

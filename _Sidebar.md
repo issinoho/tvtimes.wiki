@@ -16,6 +16,7 @@
 - [[Accounts and Security]]
 - [[Email]]
 - [[Notifications]]
+- [[Pairing With tvdinner]]
 
 **Operating it**
 - [[Troubleshooting]]

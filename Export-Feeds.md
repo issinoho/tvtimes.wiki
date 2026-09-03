@@ -39,6 +39,10 @@ https://tv.example.com/api/exports/epg.xml?token=…
   line-up. A sub-path deployment keeps its base path
   (`tvtimess://example.com/tv?token=…`).
 
+> **Using tvdinner?** Everything below — plus watched state, favourites and the
+> `tvtimes://` source URL — is collected on one page:
+> [[Pairing With tvdinner]].
+
 ## Recording your watchlist
 
 The same token serves a third feed, `/api/exports/watchlist.json`: every
