@@ -13,6 +13,12 @@ offset, so the downstream guide needs no further fixing.
    any time for fresh links (the old ones stop working), or **Disable** to close
    the feeds entirely.
 
+Once the feeds have been used, the same panel shows **when they were last
+fetched** and lists any players reporting watch state back. That's the only
+place a feed consumer is visible — an export token never appears on the
+**Sessions** screen, which is browser sign-ins only. See
+[[Pairing With tvdinner]] for the detail.
+
 ```
 https://tv.example.com/api/exports/playlist.m3u?token=…
 https://tv.example.com/api/exports/epg.xml?token=…

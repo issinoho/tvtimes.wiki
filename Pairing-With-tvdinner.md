@@ -18,6 +18,7 @@ per-feature setup. Turn the feeds on once and each capability is a flag away.
 | See what you've watched | `POST /api/exports/watch-events` | `--report-watch-state` | 0.1.54 · 1.38 |
 | Share your favourites | `/api/exports/favourites.json` | `--sync-favourites` | 0.1.55 · 1.39 |
 | Jump back to the web guide | `/search?q=…` | `T` keybinding | 0.1.55 · 1.39 |
+| See what's still connected | **Export feeds** panel | — | 0.1.56 |
 
 All of it at once:
 
@@ -134,6 +135,28 @@ guide, behind a 24-hour ticket rather than the export token — see
 
 Use `tvtimes://` when you want the whole line-up; use **Play** when you just
 want to watch the thing you're looking at.
+
+## Seeing what's connected
+
+**Settings → Export feeds** shows when the feeds were last fetched, and lists
+the players reporting watch state back — by their `--device-name`, or grouped
+as a single "Unlabelled player" for any running without one.
+
+This is the *only* place a paired player is visible. An export token never
+creates an entry on the **Sessions** screen — that screen is browser sign-ins —
+and a watchlist or favourites poll is a plain read that leaves no trace. Before
+this, a box that had stopped reporting, or a token still live on a machine
+you'd retired, looked exactly like nothing at all.
+
+Two caveats worth knowing:
+
+- "Last fetched" is recorded at most once a minute, so it's deliberately coarse
+  — the panel only ever shows it as "3 minutes ago" anyway, and a player
+  polling hard shouldn't turn every read into a write.
+- The device list is derived from the stored intervals rather than tracked
+  separately, so a player that stops reporting drops off once its last interval
+  ages out of the 90-day retention window. It's "who has been watching",
+  not a registry of paired devices.
 
 ## Security summary
 
