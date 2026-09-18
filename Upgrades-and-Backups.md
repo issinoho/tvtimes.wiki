@@ -17,18 +17,29 @@ than reloading under you.
 
 ### Pin a version
 
+Versions are semantic from 1.0.0 on, so the image tag you pin decides how far
+an upgrade carries you. Set it in `.env`:
+
 ```sh
-TVTIMES_IMAGE=issinoho1969/tvtimes:0.1.53
+TVTIMES_IMAGE=issinoho1969/tvtimes:1
 ```
 
-in `.env` to upgrade deliberately instead of tracking `:latest`.
+| Image tag | Carries you to |
+|---|---|
+| `issinoho1969/tvtimes:1` | **recommended**: every backward-compatible release, stopping at the first that needs your attention |
+| `issinoho1969/tvtimes:1.1` | that line only: fixes, no new features |
+| `issinoho1969/tvtimes:1.1.0` | one exact build, forever |
+| `issinoho1969/tvtimes:latest` | whatever is newest, breaking changes included |
 
-> **No leading `v`.** The git tag is `v0.1.53`; the *image* tag it publishes is
-> `0.1.53`. `issinoho1969/tvtimes:v0.1.53` doesn't exist and a pull fails with
+A major release never reaches `:1` by itself, which is the point of pinning
+it. Its git tag message and the release notes say what you have to do before
+moving to it.
+
+> **No leading `v`.** The git tag is `v1.1.0`; the *image* tag it publishes is
+> `1.1.0`. `issinoho1969/tvtimes:v1.1.0` doesn't exist and a pull fails with
 > "manifest unknown".
 
-A `major.minor` tag (`0.1`) tracks the newest patch on that line. Releases and
-their notes: <https://github.com/issinoho/tvtimes/releases>.
+Releases and their notes: <https://github.com/issinoho/tvtimes/releases>.
 
 ## What to back up
 
